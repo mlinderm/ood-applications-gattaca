@@ -1,0 +1,11 @@
+---
+name: vscode-tunnel
+category: Interactive Apps
+subcategory: IDE
+role: batch_connect
+description: |
+  This app will launch a [VS Code] [tunnel] on [gattaca].
+
+  [VS Code]: https://code.visualstudio.com/
+  [tunnel]:https://code.visualstudio.com/docs/remote/tunnels
+  [gattaca]: https://gattaca.cs.middlebury.edu/

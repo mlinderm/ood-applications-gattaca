@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+module -q reset
+    
+# Load any required modules
+
+# Adapted from: https://www.uvm.edu/vacc/docs/beyond_basics/vscodetunnel/
+TMUX_SOCKET="J${SLURM_JOB_ID}.sock"
+TMUX_SESSION="J${SLURM_JOB_ID}"
+
+# Define bundled config file
+TMUX_CONF="${OOD_STAGED_ROOT}/tmux.conf"
+
+# Start VSCode tunnel inside tmux to ensure it is persistant
+tmux -f "$TMUX_CONF" -L "$TMUX_SOCKET" new -s "$TMUX_SESSION" -d -e 'VSCODE_CLI_USE_FILE_KEYCHAIN=1' \
+    "cat ${OOD_STAGED_ROOT}/tmux_banner.txt; code tunnel --accept-server-license-terms --cli-data-dir ${HOME}/.vscode/cli-${SLURM_JOBID} --name gattaca-${USER};"
+
+# Recent versions of OOD broke ttyd's use of basic authentication, so we provide password as
+# an argument in the URL, per: https://discourse.openondemand.org/t/the-ttyd-not-working-in-ood-4-1-1/4757
+# A generated wrapper scripts checks that argument before attaching to the tmux session.
+ttyd_start="${OOD_STAGED_ROOT}/ttyd_start.sh"
+cat > "$ttyd_start" <<EOF
+#!/bin/bash
+if [ "\$#" -eq 1 ] && [ "\${1:-no valid password}" == "$password" ] ; then
+    tmux -L "$TMUX_SOCKET" attach -t "$TMUX_SESSION"
+else
+    echo "Access denied"
+    while true; do sleep infinity; done
+fi
+EOF
+chmod +x "$ttyd_start"
+
+ttyd --port "${port}" --base-path "/node/${host}/${port}" --writable --max-clients 1 --url-arg  \
+    -t cursorStyle=underline -t cursorBlink=true -t 'theme={"background": "#282a36", "foreground": "#f8f8f2"}' \
+   "$ttyd_start"
+
+# Kill tmux session
+tmux -L "$TMUX_SOCKET" kill-server || true

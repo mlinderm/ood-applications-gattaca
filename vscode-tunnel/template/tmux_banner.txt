@@ -1,0 +1,12 @@
+If you have not previously authenticated, or not done so recently:
+
+    - Use arrow keys and enter to select "Github authentication"
+    - Copy the device code
+    - Open the provided link (https://github.com/login/device)
+    - Paste the code to create the tunnel gattaca-<username>
+
+Connect to the tunnel via your locally installed VS Code application. Do not
+click the link to open VS Code in your browser.
+
+Once you have completed the authentication, you can safely close this window.
+

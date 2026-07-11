@@ -1,0 +1,11 @@
+[[ $(type -t module) == "function" ]] && export -f module
+
+# Find available port to run server on
+port=$(find_port ${host})
+
+# Generate password (requires OpenSSL installed). We seem to need to explicity export the password
+# to make it available in submit.sh
+export password="$(create_passwd 24)"
+
+# OOD session root directory (where templates are rendered...)
+export OOD_STAGED_ROOT="<%= session.staged_root %>"
