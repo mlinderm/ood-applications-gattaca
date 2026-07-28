@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+# https://github.com/stanford-rc/sh_ood-apps/blob/main/sh_rstudio/template/script.sh.erb
+
+module -q reset
+
+# Load modules
+module load rstudio-server/2026.07.1-147-R4.6.1
+
+# Create server configuration
+export RSTUDIO_CONFIG_DIR=$PWD  # System config
+export RSTUDIO_DATA_HOME=$PWD  # Per-session storage
+export RSTUDIO_AUTH="$PWD/bin/auth"
+
+_workspace_dir="$HOME" # TODO: Enable user to set this view the UI
+
+# TODO: Revise the server data dir to be a temporary directory that is cleaned up on exit. 
+(
+umask 077
+cat <<-EOF > $RSTUDIO_CONFIG_DIR/rserver.conf
+server-user=$USER
+www-port=$port
+auth-none=0
+auth-pam-helper-path=$RSTUDIO_AUTH
+auth-encrypt-password=0
+auth-timeout-minutes=0
+database-config-file=$RSTUDIO_CONFIG_DIR/database.conf
+server-data-dir=/tmp/run
+server-app-armor-enabled=0
+EOF
+
+cat <<-EOF > $RSTUDIO_CONFIG_DIR/rsession.conf
+session-timeout-minutes=0
+session-timeout-suspend=0
+session-save-action-default=no
+session-quit-child-processes-on-exit=1
+r-restore-workspace=0
+session-default-working-dir=$_workspace_dir
+EOF
+
+cat <<-EOF > $RSTUDIO_CONFIG_DIR/logging.conf
+[*]
+log-level=info
+logger-type=file
+log-dir=$RSTUDIO_CONFIG_DIR/sessions
+EOF
+
+cat <<-EOF > $RSTUDIO_CONFIG_DIR/database.conf
+provider=sqlite
+directory=$RSTUDIO_CONFIG_DIR
+pool-size=$SLURM_CPUS_ON_NODE
+EOF
+
+mkdir $RSTUDIO_CONFIG_DIR/sessions
+)
+
+# Start server
+rserver 2>&1

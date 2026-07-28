@@ -1,0 +1,14 @@
+---
+cluster: "gattaca"
+
+form:
+  - bc_num_hours
+  - auto_cores
+  - mem
+
+attributes:
+  mem:
+    label: "Memory (GB) (optional)"
+    widget: "number_field"
+    help: |
+      <small>Amount of memory to allocate</small>

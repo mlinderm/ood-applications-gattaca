@@ -1,0 +1,11 @@
+---
+name: Jupyter
+category: Interactive Apps
+subcategory: Servers
+role: batch_connect
+description: |
+  This app will launch a [Jupyter] server with [Python] on [gattaca].
+
+  [Jupyter]: https://jupyter.org/
+  [Python]: https://www.python.org/
+  [gattaca]: https://gattaca.cs.middlebury.edu/

@@ -1,0 +1,27 @@
+cluster: "gattaca"
+
+form:
+  - bc_num_hours
+  - auto_cores
+  - mem
+  - mode
+  - working_dir
+
+attributes:
+  mem:
+    label: "Memory (GB) (optional)"
+    widget: "number_field"
+    help: |
+      <small>Amount of memory to allocate</small>
+  mode:
+    widget: "radio"
+    value: "1"
+    options:
+      - ["Jupyter Lab", "1"]
+      - ["Jupyter Notebook", "0"]
+  working_dir:
+    widget: "path_selector"
+    label: "Root Directory"
+    show_hidden: false
+    show_files: false   # Only display directories
+    help: "Select your project directory; defaults to your home directory ($HOME)"

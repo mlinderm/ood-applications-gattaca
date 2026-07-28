@@ -1,0 +1,10 @@
+# Wait for the application to start
+echo "Waiting for application to start on port ${port}..."
+if wait_until_port_used "${host}:${port}" 600; then
+  echo "Discovered application listening on port ${port}!"
+else
+  echo "Timed out waiting for application to open port ${port}!"
+  clean_up 1
+fi
+
+sleep 2

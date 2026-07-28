@@ -12,6 +12,7 @@ TMUX_SESSION="J${SLURM_JOB_ID}"
 TMUX_CONF="${OOD_STAGED_ROOT}/tmux.conf"
 
 # Start VSCode tunnel inside tmux to ensure it is persistant
+# TODO: Make sure to clean up the cl-data-dir and tmux session when the job ends. 
 tmux -f "$TMUX_CONF" -L "$TMUX_SOCKET" new -s "$TMUX_SESSION" -d -e 'VSCODE_CLI_USE_FILE_KEYCHAIN=1' \
     "cat ${OOD_STAGED_ROOT}/tmux_banner.txt; code tunnel --accept-server-license-terms --cli-data-dir ${HOME}/.vscode/cli-${SLURM_JOBID} --name gattaca-${USER};"
 

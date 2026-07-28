@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+module -q reset
+    
+# Load any required modules
+
+# Set working directory to notebook root directory
+cd "${NOTEBOOK_ROOT}"
+
+# Setup Jupyter environment
+echo "Prepending the 'bin' directory path of the 'jupyter' environment to PATH"
+export PATH=/opt/jupyterhub/venv/bin:$PATH
+
+#module list
+
+# List available kernels for debugging purposes
+set -x
+jupyter kernelspec list
+
+# Launch the Jupyter server
+set -x
+jupyter <%= context.mode == "1" ? 'lab' : 'notebook' %> --config="${CONFIG_FILE}"
